@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EndoViva — Apoio biopsicossocial na endometriose</title>
+  <style>
+    :root {
+      --bg-page: #fbf8f5;
+      --bg-card: #ffffff;
+      --bg-soft: #f3eee9;
+      --bg-sage: #edf4ef;
+      --bg-terracotta: #faefea;
+      --bg-lavender: #f2eff9;
+      --text-main: #2a2421;
+      --text-muted: #5c534e;
+      --primary: #5e4b7a;
+      --primary-hover: #4b3b63;
+      --sage: #3d6b52;
+      --terracotta: #b86248;
+      --border: #e6dfd8;
+      --shadow: 0 8px 24px rgba(42, 36, 33, 0.05);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* Cabeçalho superior */
+    .topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--bg-lavender);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .lang-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .lang-box select {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .badge-sage {
+      background: var(--bg-sage);
+      color: var(--sage);
+    }
+
+    .badge-lavender {
+      background: var(--bg-lavender);
+      color: var(--primary);
+    }
+
+    /* Navegação por abas sem corte no mobile */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Cartões e seções */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--text-main);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin: 0 0 14px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .quick-card {
+      text-align: left;
+      width: 100%;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .quick-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .quick-card strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .quick-card span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .notice {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    .notice-sage {
+      background: var(--bg-sage);
+      color: #244232;
+      border: 1px solid #d2e4d8;
+    }
+
+    .notice-terracotta {
+      background: var(--bg-terracotta);
+      color: #5a2f22;
+      border: 1px solid #edd4cb;
+    }
+
+    .notice-lavender {
+      background: var(--bg-lavender);
+      color: #36294b;
+      border: 1px solid #dcd5ea;
+    }
+
+    /* Formulários e controles */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pill-val {
+      background: var(--bg-lavender);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #d5ccc3;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #d5ccc3;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #e9e2da;
+    }
+
+    .btn-danger {
+      background: var(--bg-terracotta);
+      color: #7c3520;
+      border-color: #e6c5ba;
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--sage);
+      min-height: 22px;
+    }
+
+    /* Mapa e cards históricos */
+    .stats-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .stat-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .stat-item small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .stat-item strong {
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .entry-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .entry-date {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .entry-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-lavender);
+      color: var(--primary);
+    }
+
+    .mini-pill.terra {
+      background: var(--bg-terracotta);
+      color: var(--terracotta);
+    }
+
+    .mini-pill.sage {
+      background: var(--bg-sage);
+      color: var(--sage);
+    }
+
+    /* Respiração */
+    .breath-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--bg-lavender);
+      border-radius: var(--radius);
+      margin-top: 12px;
+    }
+
+    .breath-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px;
+      margin: 12px 0;
+      transition: transform 3.8s ease-in-out, background-color 0.4s ease;
+    }
+
+    .breath-circle.expand {
+      transform: scale(1.18);
+      background: #4b3b63;
+    }
+
+    .summary-box {
+      white-space: pre-wrap;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+      padding: 0 8px;
+    }
+
+    @media print {
+      .topbar,
+      .nav-tabs,
+      .btn-row,
+      .no-print,
+      footer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">+</div>
+          <div>
+            <h1 id="t-title">EndoViva</h1>
+            <p id="t-subtitle">Apoio biopsicossocial no dia a dia com endometriose</p>
+          </div>
+        </div>
+
+        <div class="lang-box">
+          <label for="langSelect" id="t-lang-label">Idioma:</label>
+          <select id="langSelect" aria-label="Selecionar idioma">
+            <option value="pt">Português (BR)</option>
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="badges-row">
+        <span class="badge badge-sage" id="t-badge-free">100% gratuito • Sem assinatura</span>
+        <span class="badge badge-lavender" id="t-badge-local">Salvo apenas neste navegador</span>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="Navegação principal">
+      <button class="nav-btn active" data-tab="inicio" id="nav-inicio">Início</button>
+      <button class="nav-btn" data-tab="corpo" id="nav-corpo">Corpo e Rotina</button>
+      <button class="nav-btn" data-tab="cognicao" id="nav-cognicao">Cognição e Impacto</button>
+      <button class="nav-btn" data-tab="emocoes" id="nav-emocoes">Emoções e Apoio</button>
+      <button class="nav-btn" data-tab="mapa" id="nav-mapa">Mapa</button>
+      <button class="nav-btn" data-tab="consulta" id="nav-consulta">Consulta</button>
+    </nav>
+
+    <!-- ABA INÍCIO -->
+    <section class="panel active" id="panel-inicio">
+      <div class="card">
+        <h2 id="t-welcome-title">Olá! Como está o seu dia hoje?</h2>
+        <p class="muted" id="t-welcome-desc">
+          O EndoViva reúne corpo, percepção cognitiva, emoções e impacto na rotina em um só lugar — no seu ritmo, sem metas de produtividade e sem cobrança. Você pode pular qualquer campo.
+        </p>
+
+        <div class="quick-grid">
+          <button class="quick-card" data-jump="corpo">
+            <strong id="t-q1-title">Corpo e rotina</strong>
+            <span id="t-q1-desc">Dor, fadiga, sono e o que pesou hoje no dia a dia.</span>
+          </button>
+
+          <button class="quick-card" data-jump="cognicao">
+            <strong id="t-q2-title">Cognição e impacto funcional</strong>
+            <span id="t-q2-desc">Concentração, memória prática, esforço e atividades adaptadas ou adiadas.</span>
+          </button>
+
+          <button class="quick-card" data-jump="emocoes">
+            <strong id="t-q3-title">Emoções e autocuidado</strong>
+            <span id="t-q3-desc">Como você se sente, orientação prática sem culpa e pausa respiratória.</span>
+          </button>
+
+          <button class="quick-card" data-jump="consulta">
+            <strong id="t-q4-title">Resumo para consulta</strong>
+            <span id="t-q4-desc">Organize seus registros para conversar com profissionais de saúde.</span>
+          </button>
+        </div>
+
+        <div class="notice notice-sage" id="t-privacy-box">
+          <strong>Privacidade e gratuidade:</strong> o acesso é totalmente gratuito, sem cadastro e sem envio de dados para servidor externo. Seus registros ficam no armazenamento local (<code>localStorage</code>) deste navegador. Evite escrever dados pessoais sensíveis (como nome completo ou documentos) e lembre-se de que limpar dados do navegador ou usar aba anônima apaga o histórico local.
+        </div>
+
+        <div class="notice notice-terracotta" id="t-limits-box">
+          <strong>Limites de uso:</strong> o EndoViva é uma ferramenta complementar de organização e reflexão pessoal. Ele não realiza diagnóstico médico, não substitui avaliação neuropsicológica nem acompanhamento profissional, e não estabelece relação de causa e efeito entre os registros.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA CORPO E ROTINA -->
+    <section class="panel" id="panel-corpo">
+      <div class="card">
+        <h2 id="t-body-title">Corpo e rotina</h2>
+        <p class="muted" id="t-body-sub">Registre apenas o que fizer sentido hoje. Não há obrigação de preencher tudo.</p>
+
+        <div class="field">
+          <label for="regDate" id="t-date-label">Data do registro</label>
+          <input type="date" id="regDate" />
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="painRange" style="margin:0" id="t-pain-label">Intensidade da dor (0 a 10)</label>
+            <span class="pill-val" id="painVal">3/10</span>
+          </div>
+          <input type="range" id="painRange" min="0" max="10" value="3" />
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="fatigueRange" style="margin:0" id="t-fatigue-label">Fadiga / cansaço físico (0 a 10)</label>
+            <span class="pill-val" id="fatigueVal">4/10</span>
+          </div>
+          <input type="range" id="fatigueRange" min="0" max="10" value="4" />
+        </div>
+
+        <div class="field">
+          <label for="sleepSelect" id="t-sleep-label">Como foi o sono?</label>
+          <select id="sleepSelect">
+            <option value="">Prefiro não informar</option>
+            <option value="Restaurador">Restaurador</option>
+            <option value="Levemente interrompido">Levemente interrompido</option>
+            <option value="Fragmentado / cansativo">Fragmentado / cansativo</option>
+            <option value="Poucas horas ou sono difícil">Poucas horas ou sono difícil</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="t-areas-label">Quais áreas do dia tiveram interferência?</label>
+          <div class="chips-group" id="areasChips">
+            <button type="button" class="chip-btn" data-val="Estudos ou leitura">Estudos ou leitura</button>
+            <button type="button" class="chip-btn" data-val="Trabalho ou prazos">Trabalho ou prazos</button>
+            <button type="button" class="chip-btn" data-val="Tarefas domésticas">Tarefas domésticas</button>
+            <button type="button" class="chip-btn" data-val="Sono e descanso">Sono e descanso</button>
+            <button type="button" class="chip-btn" data-val="Vida social ou lazer">Vida social ou lazer</button>
+            <button type="button" class="chip-btn" data-val="Sem impacto relevante hoje">Sem impacto relevante hoje</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="saveBodyBtn">Salvar e ir para Cognição e Impacto</button>
+          <button type="button" class="btn btn-secondary" data-jump="cognicao">Pular etapa</button>
+        </div>
+        <div class="status-toast" id="bodyStatus"></div>
+      </div>
+    </section>
+
+    <!-- ABA COGNIÇÃO E IMPACTO -->
+    <section class="panel" id="panel-cognicao">
+      <div class="card">
+        <h2 id="t-cog-title">Cognição percebida e impacto funcional</h2>
+        <p class="muted" id="t-cog-sub">Observe como esteve sua atenção, organização e o ritmo das suas atividades no dia a dia — sem cobrança de produtividade.</p>
+
+        <div class="field">
+          <label for="focusSelect" id="t-focus-label">Atenção e concentração hoje</label>
+          <select id="focusSelect">
+            <option value="">Prefiro não informar</option>
+            <option value="Facilidade habitual">Facilidade habitual</option>
+            <option value="Um pouco mais difícil que o normal">Um pouco mais difícil que o normal</option>
+            <option value="Difícil manter o foco hoje">Difícil manter o foco hoje</option>
+            <option value="Perdi o fio com frequência">Perdi o fio com frequência</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="memorySelect" id="t-mem-label">Memória prática e organização</label>
+          <select id="memorySelect">
+            <option value="">Prefiro não informar</option>
+            <option value="Tudo tranquilo">Tudo tranquilo</option>
+            <option value="Esqueci ou adiei algumas coisas">Esqueci ou adiei algumas coisas</option>
+            <option value="Senti sobrecarga mental">Senti sobrecarga mental</option>
+            <option value="Precisei de lembretes ou apoios">Precisei de lembretes ou apoios</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="t-func-label">Como ficaram suas atividades hoje? (impacto funcional)</label>
+          <div class="chips-group" id="funcChips">
+            <button type="button" class="chip-btn" data-val="Atividades mantidas">Atividades mantidas</button>
+            <button type="button" class="chip-btn" data-val="Atividades adaptadas ao meu ritmo">Atividades adaptadas ao meu ritmo</button>
+            <button type="button" class="chip-btn" data-val="Alguma atividade adiada">Alguma atividade adiada</button>
+            <button type="button" class="chip-btn" data-val="Atividade interrompida">Atividade interrompida</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="slider-head">
+            <label for="effortRange" style="margin:0" id="t-effort-label">Esforço percebido para realizar as tarefas (0 a 10)</label>
+            <span class="pill-val" id="effortVal">4/10</span>
+          </div>
+          <input type="range" id="effortRange" min="0" max="10" value="4" />
+        </div>
+
+        <div class="field">
+          <label for="cogNote" id="t-cognote-label">O que ficou mais difícil de fazer hoje? (opcional, sem dados pessoais)</label>
+          <textarea id="cogNote" placeholder="Ex.: Foi difícil acompanhar uma leitura longa à tarde por causa do cansaço."></textarea>
+        </div>
+
+        <div class="notice notice-lavender" id="t-cog-notice">
+          Este registro descreve apenas a sua percepção cotidiana. Não é um teste ou diagnóstico neuropsicológico; dor, sono, cansaço, estresse e rotina influenciam esses momentos.
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="saveCogBtn">Salvar e ir para Emoções e Apoio</button>
+          <button type="button" class="btn btn-secondary" data-jump="emocoes">Pular etapa</button>
+        </div>
+        <div class="status-toast" id="cogStatus"></div>
+      </div>
+    </section>
+
+    <!-- ABA EMOÇÕES E APOIO -->
+    <section class="panel" id="panel-emocoes">
+      <div class="card">
+        <h2 id="t-emo-title">Emoções e psicoeducação prática</h2>
+        <p class="muted" id="t-emo-sub">Acolha o que está presente hoje, sem transformar cuidado ou descanso em obrigação.</p>
+
+        <div class="field">
+          <label id="t-emo-label">Como você está se sentindo emocionalmente?</label>
+          <div class="chips-group" id="emoChips">
+            <button type="button" class="chip-btn" data-val="Cansaço emocional">Cansaço emocional</button>
+            <button type="button" class="chip-btn" data-val="Frustração">Frustração</button>
+            <button type="button" class="chip-btn" data-val="Ansiedade">Ansiedade</button>
+            <button type="button" class="chip-btn" data-val="Tristeza">Tristeza</button>
+            <button type="button" class="chip-btn" data-val="Alívio">Alívio</button>
+            <button type="button" class="chip-btn" data-val="Tranquilidade">Tranquilidade</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="consultNote" id="t-consultnote-label">Dúvida ou observação para levar à consulta (opcional)</label>
+          <textarea id="consultNote" placeholder="Ex.: Como ajustar o ritmo de estudos ou trabalho em semanas de dor mais intensa?"></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="saveEmoBtn">Salvar registro do dia</button>
+          <button type="button" class="btn btn-secondary" data-jump="mapa">Ver meu mapa</button>
+        </div>
+        <div class="status-toast" id="emoStatus"></div>
+
+        <div class="notice notice-sage" style="margin-top:18px;">
+          <strong>Orientação prática:</strong> em dias de dor, fadiga ou sobrecarga mental, exigir o mesmo ritmo de dias mais leves costuma aumentar a frustração. Adaptar etapas, fazer pausas ou adiar o que pode esperar é uma forma legítima de cuidado — não significa "render menos".
+        </div>
+
+        <div class="breath-wrap">
+          <strong>Pausa guiada opcional — Respiração lenta</strong>
+          <span class="muted" style="margin:4px 0 0; font-size:0.86rem;">Inspire devagar quando o círculo crescer e expire quando ele diminuir.</span>
+          <div class="breath-circle" id="breathCircle">Pronta</div>
+          <button type="button" class="btn btn-secondary" id="toggleBreathBtn">Iniciar pausa de respiração</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA MAPA -->
+    <section class="panel" id="panel-mapa">
+      <div class="card">
+        <h2 id="t-map-title">Mapa integrado (corpo, mente e rotina)</h2>
+        <p class="muted" id="t-map-sub">Visualização descritiva dos registros salvos neste navegador. Mostra coincidências observadas — sem estabelecer causa e efeito.</p>
+
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-secondary" id="loadSampleBtn">Carregar exemplo fictício</button>
+          <button type="button" class="btn btn-danger" id="clearAllBtn">Apagar todos os meus dados</button>
+        </div>
+
+        <div class="stats-box" id="statsBox"></div>
+        <div id="entriesList"></div>
+      </div>
+    </section>
+
+    <!-- ABA CONSULTA -->
+    <section class="panel" id="panel-consulta">
+      <div class="card">
+        <h2 id="t-sum-title">Resumo para consulta</h2>
+        <p class="muted" id="t-sum-sub">Gere um texto organizado com os registros salvos para apoiar sua conversa com profissionais de saúde.</p>
+
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-primary" id="copySummaryBtn">Copiar resumo</button>
+          <button type="button" class="btn btn-secondary" id="printSummaryBtn">Imprimir / Salvar em PDF</button>
+        </div>
+        <div class="status-toast" id="summaryStatus"></div>
+
+        <div class="summary-box" id="summaryOutput"></div>
+      </div>
+    </section>
+
+    <footer>
+      EndoViva • Gratuito, sem coleta em servidor externo e com armazenamento local neste navegador.
+    </footer>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "endoviva_registros_v1";
+
+    const state = {
+      selectedDate: new Date().toISOString().slice(0, 10),
+      areas: [],
+      func: [],
+      emo: []
+    };
+
+    const i18n = {
+      pt: {
+        title: "EndoViva",
+        subtitle: "Apoio biopsicossocial no dia a dia com endometriose",
+        langLabel: "Idioma:",
+        badgeFree: "100% gratuito • Sem assinatura",
+        badgeLocal: "Salvo apenas neste navegador",
+        welcomeTitle: "Olá! Como está o seu dia hoje?",
+        welcomeDesc: "O EndoViva reúne corpo, percepção cognitiva, emoções e impacto na rotina em um só lugar — no seu ritmo, sem metas de produtividade e sem cobrança. Você pode pular qualquer campo."
+      },
+      es: {
+        title: "EndoViva",
+        subtitle: "Apoyo biopsicosocial en el día a día con endometriosis",
+        langLabel: "Idioma:",
+        badgeFree: "100% gratuito • Sin suscripción",
+        badgeLocal: "Guardado solo en este navegador",
+        welcomeTitle: "¡Hola! ¿Cómo está tu día hoy?",
+        welcomeDesc: "EndoViva reúne cuerpo, percepción cognitiva, emociones e impacto en la rutina en un mismo espacio — a tu ritmo, sin metas de productividad y sin culpa. Puedes omitir cualquier campo."
+      },
+      en: {
+        title: "EndoViva",
+        subtitle: "Biopsychosocial everyday support for endometriosis",
+        langLabel: "Language:",
+        badgeFree: "100% free • No paywall",
+        badgeLocal: "Saved only in this browser",
+        welcomeTitle: "Hi! How is your day feeling today?",
+        welcomeDesc: "EndoViva brings body, perceived cognition, emotions, and daily impact together — at your own pace, without productivity pressure or guilt. You can skip any field."
+      }
+    };
+
+    function getEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+      if (tabName === "mapa") renderMap();
+      if (tabName === "consulta") renderSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-jump]").forEach((el) => {
+      el.addEventListener("click", () => switchTab(el.dataset.jump));
+    });
+
+    // Idioma
+    const langSelect = document.getElementById("langSelect");
+    langSelect.addEventListener("change", () => {
+      const pack = i18n[langSelect.value] || i18n.pt;
+      document.documentElement.lang = langSelect.value === "pt" ? "pt-BR" : langSelect.value;
+      document.getElementById("t-title").textContent = pack.title;
+      document.getElementById("t-subtitle").textContent = pack.subtitle;
+      document.getElementById("t-lang-label").textContent = pack.langLabel;
+      document.getElementById("t-badge-free").textContent = pack.badgeFree;
+      document.getElementById("t-badge-local").textContent = pack.badgeLocal;
+      document.getElementById("t-welcome-title").textContent = pack.welcomeTitle;
+      document.getElementById("t-welcome-desc").textContent = pack.welcomeDesc;
+    });
+
+    // Sliders
+    const painRange = document.getElementById("painRange");
+    const painVal = document.getElementById("painVal");
+    painRange.addEventListener("input", () => (painVal.textContent = painRange.value + "/10"));
+
+    const fatigueRange = document.getElementById("fatigueRange");
+    const fatigueVal = document.getElementById("fatigueVal");
+    fatigueRange.addEventListener("input", () => (fatigueVal.textContent = fatigueRange.value + "/10"));
+
+    const effortRange = document.getElementById("effortRange");
+    const effortVal = document.getElementById("effortVal");
+    effortRange.addEventListener("input", () => (effortVal.textContent = effortRange.value + "/10"));
+
+    const regDate = document.getElementById("regDate");
+    regDate.value = state.selectedDate;
+    regDate.addEventListener("change", () => {
+      if (regDate.value) state.selectedDate = regDate.value;
+    });
+
+    function setupChips(containerId, targetArr) {
+      const container = document.getElementById(containerId);
+      container.querySelectorAll(".chip-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.dataset.val;
+          btn.classList.toggle("selected");
+          const idx = targetArr.indexOf(val);
+          if (idx >= 0) {
+            targetArr.splice(idx, 1);
+          } else {
+            targetArr.push(val);
+          }
+        });
+      });
+    }
+
+    setupChips("areasChips", state.areas);
+    setupChips("funcChips", state.func);
+    setupChips("emoChips", state.emo);
+
+    function upsertCurrentDateEntry(patch) {
+      const dateKey = regDate.value || state.selectedDate;
+      const entries = getEntries();
+      const existingIndex = entries.findIndex((item) => item.date === dateKey);
+
+      const base = existingIndex >= 0 ? { ...entries[existingIndex] } : {
+        date: dateKey,
+        pain: Number(painRange.value),
+        fatigue: Number(fatigueRange.value),
+        sleep: document.getElementById("sleepSelect").value,
+        areas: [...state.areas],
+        focus: document.getElementById("focusSelect").value,
+        memory: document.getElementById("memorySelect").value,
+        func: [...state.func],
+        effort: Number(effortRange.value),
+        cogNote: document.getElementById("cogNote").value.trim(),
+        emo: [...state.emo],
+        consultNote: document.getElementById("consultNote").value.trim()
+      };
+
+      const merged = { ...base, ...patch, date: dateKey };
+      if (existingIndex >= 0) {
+        entries[existingIndex] = merged;
+      } else {
+        entries.unshift(merged);
+      }
+
+      entries.sort((a, b) => (a.date < b.date ? 1 : -1));
+      saveEntries(entries);
+    }
+
+    document.getElementById("saveBodyBtn").addEventListener("click", () => {
+      upsertCurrentDateEntry({
+        pain: Number(painRange.value),
+        fatigue: Number(fatigueRange.value),
+        sleep: document.getElementById("sleepSelect").value,
+        areas: [...state.areas]
+      });
+      document.getElementById("bodyStatus").textContent = "Registro corporal e de rotina salvo neste navegador.";
+      setTimeout(() => switchTab("cognicao"), 350);
+    });
+
+    document.getElementById("saveCogBtn").addEventListener("click", () => {
+      upsertCurrentDateEntry({
+        focus: document.getElementById("focusSelect").value,
+        memory: document.getElementById("memorySelect").value,
+        func: [...state.func],
+        effort: Number(effortRange.value),
+        cogNote: document.getElementById("cogNote").value.trim()
+      });
+      document.getElementById("cogStatus").textContent = "Percepção cognitiva e impacto funcional salvos.";
+      setTimeout(() => switchTab("emocoes"), 350);
+    });
+
+    document.getElementById("saveEmoBtn").addEventListener("click", () => {
+      upsertCurrentDateEntry({
+        emo: [...state.emo],
+        consultNote: document.getElementById("consultNote").value.trim()
+      });
+      document.getElementById("emoStatus").textContent = "Registro do dia salvo com sucesso.";
+    });
+
+    // Respiração guiada
+    let breathTimer = null;
+    let breathRunning = false;
+    const breathCircle = document.getElementById("breathCircle");
+    const toggleBreathBtn = document.getElementById("toggleBreathBtn");
+
+    function runBreathCycle() {
+      breathCircle.textContent = "Inspire...";
+      breathCircle.classList.add("expand");
+
+      breathTimer = setTimeout(() => {
+        if (!breathRunning) return;
+        breathCircle.textContent = "Expire...";
+        breathCircle.classList.remove("expand");
+
+        breathTimer = setTimeout(() => {
+          if (breathRunning) runBreathCycle();
+        }, 4000);
+      }, 4000);
+    }
+
+    toggleBreathBtn.addEventListener("click", () => {
+      breathRunning = !breathRunning;
+      clearTimeout(breathTimer);
+      if (breathRunning) {
+        toggleBreathBtn.textContent = "Parar pausa";
+        runBreathCycle();
+      } else {
+        toggleBreathBtn.textContent = "Iniciar pausa de respiração";
+        breathCircle.classList.remove("expand");
+        breathCircle.textContent = "Pronta";
+      }
+    });
+
+    // Mapa integrado
+    function renderMap() {
+      const entries = getEntries();
+      const statsBox = document.getElementById("statsBox");
+      const listEl = document.getElementById("entriesList");
+
+      if (!entries.length) {
+        statsBox.innerHTML = "";
+        listEl.innerHTML = '<div class="notice notice-lavender">Nenhum registro salvo ainda. Você pode preencher o check-in diário ou carregar um exemplo fictício para visualizar o mapa.</div>';
+        return;
+      }
+
+      const avgPain = (entries.reduce((acc, e) => acc + (Number(e.pain) || 0), 0) / entries.length).toFixed(1);
+      const avgFatigue = (entries.reduce((acc, e) => acc + (Number(e.fatigue) || 0), 0) / entries.length).toFixed(1);
+      const avgEffort = (entries.reduce((acc, e) => acc + (Number(e.effort) || 0), 0) / entries.length).toFixed(1);
+
+      statsBox.innerHTML = `
+        <div class="stat-item"><small>Registros salvos</small><strong>${entries.length}</strong></div>
+        <div class="stat-item"><small>Média de dor</small><strong>${avgPain}/10</strong></div>
+        <div class="stat-item"><small>Média de fadiga</small><strong>${avgFatigue}/10</strong></div>
+        <div class="stat-item"><small>Média de esforço</small><strong>${avgEffort}/10</strong></div>
+      `;
+
+      listEl.innerHTML = entries.map((e) => {
+        const pills = [];
+        if (Array.isArray(e.areas)) e.areas.forEach((a) => pills.push(`<span class="mini-pill terra">${escapeHtml(a)}</span>`));
+        if (Array.isArray(e.func)) e.func.forEach((f) => pills.push(`<span class="mini-pill">${escapeHtml(f)}</span>`));
+        if (Array.isArray(e.emo)) e.emo.forEach((m) => pills.push(`<span class="mini-pill sage">${escapeHtml(m)}</span>`));
+
+        return `
+          <div class="entry-card">
+            <div class="entry-top">
+              <span class="entry-date">${escapeHtml(e.date)}</span>
+              <span class="pill-val">Dor ${e.pain ?? 0}/10 • Fadiga ${e.fatigue ?? 0}/10 • Esforço ${e.effort ?? 0}/10</span>
+            </div>
+            <p style="margin:0 0 8px; font-size:0.9rem; color:var(--text-muted);">
+              Sono: <strong>${escapeHtml(e.sleep || "Não informado")}</strong> •
+              Foco: <strong>${escapeHtml(e.focus || "Não informado")}</strong> •
+              Memória/Org.: <strong>${escapeHtml(e.memory || "Não informado")}</strong>
+            </p>
+            ${pills.length ? `<div class="entry-pills" style="margin-bottom:8px;">${pills.join("")}</div>` : ""}
+            ${e.cogNote ? `<p style="margin:4px 0; font-size:0.88rem;"><strong>Observação do dia:</strong> ${escapeHtml(e.cogNote)}</p>` : ""}
+            ${e.consultNote ? `<p style="margin:4px 0; font-size:0.88rem;"><strong>Para consulta:</strong> ${escapeHtml(e.consultNote)}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      const sample = [
+        {
+          date: "2026-12-17",
+          pain: 6,
+          fatigue: 7,
+          sleep: "Fragmentado / cansativo",
+          areas: ["Estudos ou leitura", "Sono e descanso"],
+          focus: "Difícil manter o foco hoje",
+          memory: "Senti sobrecarga mental",
+          func: ["Atividades adaptadas ao meu ritmo", "Alguma atividade adiada"],
+          effort: 8,
+          cogNote: "Precisei dividir uma leitura longa em blocos menores à tarde.",
+          emo: ["Cansaço emocional", "Frustração"],
+          consultNote: "Conversar sobre ajuste de ritmo em semanas de dor e cansaço maiores."
+        },
+        {
+          date: "2026-12-15",
+          pain: 3,
+          fatigue: 4,
+          sleep: "Levemente interrompido",
+          areas: ["Trabalho ou prazos"],
+          focus: "Um pouco mais difícil que o normal",
+          memory: "Esqueci ou adiei algumas coisas",
+          func: ["Atividades mantidas"],
+          effort: 5,
+          cogNote: "Dia mais manejável com pausas curtas.",
+          emo: ["Alívio", "Tranquilidade"],
+          consultNote: ""
+        }
+      ];
+      saveEntries(sample);
+      renderMap();
+    });
+
+    document.getElementById("clearAllBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderMap();
+    });
+
+    // Resumo para consulta
+    function renderSummary() {
+      const entries = getEntries();
+      const out = document.getElementById("summaryOutput");
+      if (!entries.length) {
+        out.textContent = "Ainda não há registros salvos neste navegador para compor o resumo.";
+        return;
+      }
+
+      const lines = [
+        "RESUMO DESCRITIVO PARA CONSULTA — ENDOVIVA",
+        "Nota: registro de percepção individual no cotidiano (sem finalidade diagnóstica ou teste neuropsicológico).",
+        "------------------------------------------------------------"
+      ];
+
+      entries.slice(0, 10).forEach((e) => {
+        lines.push(`Data: ${e.date}`);
+        lines.push(`- Dor: ${e.pain ?? 0}/10 | Fadiga: ${e.fatigue ?? 0}/10 | Esforço percebido: ${e.effort ?? 0}/10`);
+        lines.push(`- Sono: ${e.sleep || "não informado"} | Atenção: ${e.focus || "não informado"} | Memória/Organização: ${e.memory || "não informado"}`);
+        if (e.areas && e.areas.length) lines.push(`- Áreas com interferência: ${e.areas.join(", ")}`);
+        if (e.func && e.func.length) lines.push(`- Atividades no dia: ${e.func.join(", ")}`);
+        if (e.emo && e.emo.length) lines.push(`- Emoções relatadas: ${e.emo.join(", ")}`);
+        if (e.cogNote) lines.push(`- Observação: ${e.cogNote}`);
+        if (e.consultNote) lines.push(`- Ponto para consulta: ${e.consultNote}`);
+        lines.push("");
+      });
+
+      out.textContent = lines.join("
+");
+    }
+
+    document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+      const text = document.getElementById("summaryOutput").textContent;
+      const statusEl = document.getElementById("summaryStatus");
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = "Resumo copiado para a área de transferência.";
+      } catch (e) {
+        statusEl.textContent = "Selecione o texto abaixo para copiar manualmente.";
+      }
+    });
+
+    document.getElementById("printSummaryBtn").addEventListener("click", () => {
+      window.print();
+    });
+  </script>
+</body>
+</html>
